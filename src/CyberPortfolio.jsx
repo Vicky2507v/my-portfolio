@@ -36,7 +36,7 @@ const CyberPortfolio = () => {
     const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
 
     useEffect(() => {
-        emailjs.init("QLhTSt8pflWIPks16");
+        emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
     }, []);
 
     useEffect(() => {
@@ -544,7 +544,7 @@ const CyberPortfolio = () => {
                                 setLoading(true);
                                 setStatus("");
 
-                                emailjs.send("service_5byr1ef", "template_umd1fv7", {
+                                emailjs.send( import.meta.env.VITE_EMAILJS_SERVICE_ID, import.meta.env.VITE_EMAILJS_TEMPLATE_ID, {
                                     name,
                                     email,
                                     message,
